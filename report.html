@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spring network health · Ridgeline Schools Weather Network</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#182f33;--muted:#445f60;--green:#185a50;--line:#cbd9d4}
+body{margin:0;background:#edf2ee;color:var(--ink);font:16px/1.38 "Segoe UI",Arial,sans-serif}
+main{max-width:870px;margin:32px auto;padding:36px 44px;background:#fffefa;border-top:6px solid var(--green);box-shadow:0 6px 30px #163e3210}
+header{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:600;color:var(--green);font-size:.84em}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.12;margin:0}
+h1{font-size:2.8em;letter-spacing:-.04em;margin:16px 0 8px}
+h2{font-size:1.55em}
+p{margin:5px 0}
+.lead{font-size:1.07em;max-width:65ch}
+aside{border:1px solid #b5d0c4;border-left:5px solid var(--green);background:#edf5ee;padding:15px 19px;margin:19px 0}
+aside h2{color:var(--green);margin-bottom:7px}
+.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.small{font-size:.8em;color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin-top:7px;text-align:left}
+th,td{border-top:1px solid var(--line);padding:8px 0;vertical-align:top}
+thead th{font-size:.8em;color:var(--muted);font-weight:600}
+tbody th{width:17%;padding-right:12px;font-size:.95em}
+tbody th span{display:block;color:var(--green);font-size:.8em;letter-spacing:.08em}
+footer{color:var(--muted);border-top:2px solid var(--green);margin-top:9px;padding-top:8px;font-size:.83em}
+@page{size:A4 portrait;margin:12mm 14mm}
+@media print{
+body{background:white;font-size:10.25pt;line-height:1.32}
+main{padding:3mm 0 0;margin:0;max-width:none;box-shadow:none;border-top-width:1mm}
+h1{margin-top:3mm} aside{margin:4mm 0;padding:3mm 4mm}
+th,td{padding:2mm 0} tbody th{padding-right:3mm}
+tr,aside{break-inside:avoid} *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+@media screen and (max-width:600px){main{margin:0;padding:20px 16px}header,.section-title{display:block}header time{display:block}h1{font-size:2.25em}tbody th{width:23%}}
+</style>
+</head>
+<body><main>
+<header><span>Ridgeline Schools Weather Network</span><time>1 March – 11 April 2025</time></header>
+<h1>Spring network health</h1>
+<p class="lead">All eight stations can contribute to the climate summary. Use their available readings with the adjustments below. Show gaps alongside totals and averages.</p>
+<aside aria-labelledby="visit"><h2 id="visit">Send the technician to Riverbend Farm · S07</h2>
+<p>After the wind sensor was replaced, Riverbend went from roughly matching nearby stations to recording just over a quarter of their wind speed. The change lasted through the end of the review.</p>
+<p><strong>Use the hour</strong> to check the replacement model and the logger’s wind-speed setting first. Compare the logged speed with a reference meter and record the setting and result. This could restore usable wind readings and help recover earlier speeds. S04 is the runner-up, but its rain gauge was already cleared and later recorded rain again.</p></aside>
+<section aria-labelledby="summary"><div class="section-title"><h2 id="summary">What goes into the summary</h2><span class="small">All times UTC · endpoints included</span></div>
+<table><thead><tr><th scope="col">Station</th><th scope="col">How to use its readings</th></tr></thead><tbody>
+<tr><th scope="row"><span>S01</span>All readings</th><td>Use the full record. The low pressure and strong wind on 14 March fit the weather seen elsewhere across the network.</td></tr>
+<tr><th scope="row"><span>S02</span>Pressure</th><td>From <strong>21 Mar 17:20</strong>, subtract <strong>6.5 hPa</strong> from pressure to put it on the earlier scale. Absolute calibration still needs a reference check.</td></tr>
+<tr><th scope="row"><span>S03</span>Temperature</th><td>Omit the stuck readings from <strong>18 Mar 06:00 to 21 Mar 14:00</strong>. Also omit four spikes: 5 Mar 14:20, 12 Mar 03:40, 2 Apr 22:10 and 8 Apr 09:50.</td></tr>
+<tr><th scope="row"><span>S04</span>Rain &amp; heat</th><td>Mark rain unknown from <strong>29 Mar 02:50 to 2 Apr 16:30</strong>, including 33.4 mm released during likely gauge clearing. The period total is incomplete. Use temperatures with caution for daytime highs after the 15 Mar repainting.</td></tr>
+<tr><th scope="row"><span>S05</span>Humidity</th><td>Omit humidity from <strong>7 Mar 12:00 to 11 Mar 00:00</strong>. Keep the later humid spell during rain. Verify the site before mapping it: GPS and the installation sheet differ by about 20 km.</td></tr>
+<tr><th scope="row"><span>S06</span>All readings</th><td>After the 24 Mar clock reset, add <strong>six hours</strong> starting at the <em>second</em> row labelled 10:10 and continuing to the end. All observations can then be used.</td></tr>
+<tr><th scope="row"><span>S07</span>Wind speed</th><td>Use speeds through <strong>25 Mar</strong>. Hold 26 Mar for review because the swap time is uncertain. Omit speeds from 27 Mar onward pending calibration. Wind direction remains usable.</td></tr>
+<tr><th scope="row"><span>S08</span>All readings</th><td>Leave <strong>16 Mar 14:00 to 18 Mar 01:30</strong> blank for all measurements. Count 5 Apr only once: the last 144 rows repeat that day. Rain during the gap is unknown.</td></tr>
+</tbody></table></section>
+<footer>Use the other measurements at each station. Preserve the regional storm on 29–30 March in the network summary; S04’s blocked gauge makes its local rainfall uncertain.</footer>
+</main></body></html>

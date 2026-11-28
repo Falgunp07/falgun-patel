@@ -1,49 +1,41 @@
+Falgun Patel  
+Email: falgunpatel071@gmail.com
+Video: [YOUR VIDEO LINK]  
+Run: `python checker.py "C:/path/to/extracted-pack"`
+
 # Ridgeline weather checker
 
-Run from the directory where you want the CSV, with Python 3.10+ and the extracted pack folder as the argument.
+## Setup and output
 
-```powershell
-python F:/Assessment/ridgeline/checker.py "C:/path/to/extracted-pack"
-```
+1. Install Python 3.10 or newer. The checker uses only the standard library.
+2. Download or clone this repository. Extract the supplied data ZIP separately and keep it out of Git.
+3. Open a terminal in the repository root. Run the command above, replacing the example path with the folder containing `stations.csv`.
 
-The checker reads station IDs and logging cadence from the installation sheet. It writes seven columns to `flags.csv`, replacing any previous file of that name in the working directory. Review messages go to standard error. Neither the input files nor their original row order are modified. Times in the CSV are inclusive interval-end labels on the effective UTC timeline. Raw source-line ranges identify the affected occurrences for clock shifts and replays. Exclusions concern only the stated channel or metadata field.
+The checker writes `flags.csv` to the current directory, replacing any existing copy. Each row identifies the station, channel, inclusive UTC interval, issue, action and supporting evidence. Source-line references distinguish repeated clock labels from duplicate observations. Cases needing judgment are printed to standard error. Open [the network health report](report.html) for the coordinator’s decisions.
 
-## Detection and assumptions
+## Checks and thresholds
 
-- **Time and completeness.** A clock correction requires a weather discontinuity and three distinct, ordered, checksum-verified dated GPS fixes on each side, with offsets consistent within five seconds and at most two hours between consecutive fixes. After correcting the timeline in memory, the checker identifies later copies of identical observations, preserves conflicting observations for review and finds internal missing labels. Edge gaps need independent operating dates. Missing rain remains unknown.
-- **Temperature and humidity.** Six elapsed hours at a constant temperature triggers comparison with two stations within 50 km. Their aligned observations must cover 75% of the run and show coherent swings of at least 3 °C. For ten-minute data, an isolated excursion must exceed or equal 8 °C relative to each adjacent reading, with its neighbors within 2 °C. Humidity requires six hours near saturation, repeated overshoot and a sustained rain-free period at or above 102%. Ordinary rainy saturation remains usable. A failed sensor during uninterrupted rain may escape detection.
-- **Location.** At least 12 distinct valid RMC fixes spanning 24 hours must place the installation coordinates farther than both 1 km and ten times the GPS cluster's 95th-percentile radius. Withhold the disputed coordinates from geographic peer selection pending site verification. This also limits peer-based checks at that station. Consistently wrong receiver positions and installations near the antimeridian need independent review.
-- **Pressure.** Subtract the median concurrent change at nearby stations from the candidate's change. A candidate must exceed a 2 hPa floor or ten median absolute deviations of the residual changes, whichever is larger. At least two peers must support the step relative to the preceding three days, both in the next two days and a separate three-day validation window. Use the observed local step when regional movement is within estimated noise, otherwise use the peer-adjusted step. Later daily residuals check persistence. Multiple supported changes go to review. The adjustment restores relative continuity. It cannot establish absolute calibration.
-- **Rain.** On a documented gauge-cleaning date, seek two or more consecutive bright, low-humidity bursts exceeding the station's prior wet-interval baseline (five times the 90th percentile, with a 3 mm floor) while at least two reporting peers are dry. Trace backward through observed zeros and require corroborating regional rain on multiple intervals to mark earlier totals unreliable. The first supported wet interval bounds the exclusion. The actual obstruction could have begun earlier, and the released water cannot be allocated to earlier days. The method can miss cleanings at night or in wet weather.
-- **Wind.** After a documented anemometer change, compare the station's daily wind total with coincident peer winds, requiring at least 75% daily coverage. Two successive groups of three observed post-service days must show a ratio change exceeding both 45% of the earlier median and 2.5 median absolute deviations. Only supported full days are excluded. The service day goes to review. A factor estimated across different sites would conflate exposure with calibration.
-- **Daytime temperature.** After documented paint, shield or relocation work, compare the station's bright and dark temperature residuals against matched peers. Use daily medians with at least four samples per light category and at least six qualifying days on either side. A shift exceeding both 1 °C and twice the pre-service median absolute deviation triggers review. Local exposure, seasonal changes and cloud conditions can also change this contrast.
-
-Regional checks use up to four nearest eligible installations within 100 km. Two reporting peers are a minimum, and simultaneous regional changes may mask a common fault. Rain, wind and daytime-temperature checks use dated English service notes with recognizable keywords. Service dates are treated as calendar-day clues; ambiguous times, unfamiliar wording and local/UTC date boundaries can reduce coverage. Fixed minimum sample sizes and physical cutoffs are conservative design choices. They have not been calibrated on an independent labeled network.
-
-## Original-pack audit
-
-The committed CSV contains 14 rows. The original-pack CLI regression compares all seven fields against that file and checks the investigated stations and periods separately.
-
-| Station | Verified result |
+| Check | Decision rule |
 |---|---|
-| S01 | No exclusions. The 14 March low pressure and strong wind coincide with regional weather. |
-| S02 | Apply −6.5 hPa from 21 March 17:20 UTC. No correction during the regional pressure minimum. |
-| S03 | Exclude the 481-reading temperature plateau and the four individual temperature excursions. |
-| S04 | Rain is unknown from 29 March 02:50 through 2 April 16:00; exclude the three subsequent release readings through 16:30 (33.4 mm). Later tips are preserved. Review only: the bright-minus-dark temperature residual changed by +2.8 °C after repainting; daytime maxima deserve caution. |
-| S05 | Withhold disputed installation coordinates (20.5 km discrepancy) and exclude the high-biased humidity episode. Saturation in the later storm remains usable. |
-| S06 | Add six hours on the indicated source lines. All 6,048 observations are recoverable. |
-| S07 | Exclude wind speeds from 27 March onward. The 26 March change near 15:40 remains a candidate boundary for manual review. |
-| S08 | Exclude 144 appended copies. Mark 214 missing intervals. Preserve the original 5 April records. |
+| Clock, duplicates and gaps | Correct a clock jump only when three valid, checksum-verified GPS fixes on each side support it within 5 seconds, with no more than 2 hours between fixes. On the corrected timeline, exclude later exact copies, retain conflicting records for review and identify missing internal intervals using the station’s logging cadence. |
+| Frozen temperature | Review a constant run lasting ≥6 hours. Exclude it when two stations within 50 km have ≥75% matched coverage and both vary by ≥3 °C across the same cool and warm periods. |
+| Temperature spike | For ten-minute data, exclude the middle of three consecutive readings when it lies ≥8 °C above both neighbors or below both, and the neighbors differ by ≤2 °C. |
+| Humidity | Require ≥6 hours at ≥99% RH, with at least half the readings above 100%, plus ≥1 hour at ≥102% with zero recorded rain. Saturation during rain alone remains usable. |
+| Site coordinates | Compare the installation sheet with ≥12 valid GPS fixes spanning ≥24 hours. Withhold the listed position when the discrepancy exceeds both 1 km and ten times the GPS cluster’s 95th-percentile radius. |
+| Pressure | Compare a sudden step with concurrent peer changes. The threshold is the larger of 2 hPa and ten median absolute deviations (MADs) of the peer-adjusted changes. Require two peers to confirm persistence in separate two- and three-day windows before estimating a relative correction. |
+| Rain | On a documented cleaning day, look for consecutive bursts above the larger of 3 mm and five times the station’s historical 90th-percentile wet reading, with bright light, low humidity and dry peers. Earlier zeros become suspect only where peers corroborate rain. |
+| Wind speed | After an anemometer change, compare station-to-peer wind ratios on days with ≥75% coverage. Two groups of three days must shift by more than both 45% of the earlier median and 2.5 MADs. Hold affected speeds for calibration. |
+| Daytime heating | After documented site work, compare daytime and nighttime temperature differences against peers. A shift of ≥1 °C and ≥2 pre-service MADs, with ≥6 qualifying days on each side, triggers review. |
 
-Every previously investigated issue is represented by a CSV flag or a review message. The earlier estimate of roughly +2 °C at S04 used S02 alone. The checker uses a multi-station bright-minus-dark contrast. Both estimates support caution. The other stations' genuine 29–30 March precipitation is retained. There is no independent ground truth from which to estimate a false-positive or missed-event rate.
+## Validation
 
-## Reproduce the tests
-
-From the project directory:
+The last full run passed **27 tests** using the original pack and synthetic records with different station IDs, dates, logging intervals and fault sizes. The original pack produced **14 flags: 2 corrections and 12 exclusions**. The tests also cover genuine regional weather, rainy saturation and unsupported clock jumps. To reproduce the full suite from the repository root in PowerShell:
 
 ```powershell
 $env:RIDGELINE_PACK = "C:/path/to/extracted-pack"
 python -m unittest discover -s tests -v
 ```
 
-Without the environment variable, only original-pack integration tests skip. Synthetic cases cover clock shifts, conflicting and replayed observations, overshoot during rain, regional pressure and wind changes, independent sensor steps, local rain, disputed GPS fixes, and uniform versus sunlight-dependent warming. A four-station synthetic pack runs through the full analysis with different station IDs, dates, cadence and pressure correction.
+## Assumptions and limits
+
+Regional comparisons use up to four eligible stations within 100 km. Sparse coverage and faults shared by several stations can hide problems. Service-related checks depend on recognizable English maintenance notes; uncertain service times require review. Operating dates are needed to identify gaps at the edges of the pack. The checker leaves missing rain unknown and applies no absolute pressure calibration, wind-speed rescaling or daylight-temperature correction. Independent labeled data would be needed to estimate a general false-positive rate.
