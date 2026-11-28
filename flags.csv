@@ -1,0 +1,15 @@
+station_id,channel,start_utc,end_utc,issue,action,note
+S05,metadata,2025-03-01 00:00,2025-04-11 23:00,installation coordinates disputed,exclude,Withhold the listed position from distance comparisons: 982 GPS fixes cluster 20.5 km away (95% radius 0.005 km); verify site coordinates.
+S06,all,2025-03-24 16:10,2025-04-11 23:50,GPS-confirmed clock offset,correct,Add +360 minutes to original logger times on source lines 3411-6049; dated GPS fixes bracket the transition.
+S08,all,2025-04-05 00:00,2025-04-05 23:50,duplicate observations,exclude,Exclude only source lines 5836-5979; keep identical originals on lines 4828-4971.
+S08,all,2025-03-16 14:00,2025-03-18 01:30,missing timestamp labels,exclude,214 expected timestamp labels are absent; measurements are unknown.
+S03,temp_c,2025-03-18 06:00,2025-03-21 14:00,frozen temperature,exclude,481 consecutive readings were 6.5 °C while S02 and S08 varied together by 13.7 and 12.9 °C.
+S03,temp_c,2025-03-05 14:20,2025-03-05 14:20,isolated temperature spike,exclude,"Three successive ten-minute readings were -3.5, -40, -3.1 °C."
+S03,temp_c,2025-03-12 03:40,2025-03-12 03:40,isolated temperature spike,exclude,"Three successive ten-minute readings were 7.3, 85, 6 °C."
+S03,temp_c,2025-04-02 22:10,2025-04-02 22:10,isolated temperature spike,exclude,"Three successive ten-minute readings were 8.6, -40, 8.6 °C."
+S03,temp_c,2025-04-08 09:50,2025-04-08 09:50,isolated temperature spike,exclude,"Three successive ten-minute readings were 0.7, 85, 0.7 °C."
+S05,rh_pct,2025-03-07 12:00,2025-03-11 00:00,sustained high humidity bias,exclude,"451/505 readings exceeded 100% RH (peak 105%), including a sustained period at or above 102% with zero recorded rain."
+S02,pressure_hpa,2025-03-21 17:20,2025-04-11 23:50,pressure baseline step,correct,Apply -6.5 hPa for continuity with the earlier board; 3 peer baselines support the step in independent post-change windows.
+S04,rain_mm,2025-04-02 16:10,2025-04-02 16:30,probable gauge release,exclude,"33.4 mm during gauge cleaning day in bright, dry air with no concurrent peer rain; the original rainfall timing is unknown."
+S04,rain_mm,2025-03-29 02:50,2025-04-02 16:00,suspected blocked gauge,exclude,Zero readings persisted through corroborated regional precipitation before gauge cleaning; treat rainfall as unknown through the release.
+S07,wind_kmh,2025-03-27 00:00,2025-04-11 23:50,wind scale change,exclude,After anemometer service the station/peer daily wind ratio changed from 1.07 to 0.28; verify calibration before using these speeds.
