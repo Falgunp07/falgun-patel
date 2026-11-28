@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.zip
+data/
+gps/
+ridgeline_data_pack*/
+stations.csv
+maintenance_log.md
