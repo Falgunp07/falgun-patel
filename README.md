@@ -1,6 +1,6 @@
 Falgun Patel  
 Email: falgunpatel071@gmail.com
-Video: [YOUR VIDEO LINK]  
+Video: https://drive.google.com/file/d/1y9kauTdoWTfWy7bZs61llUwbsDj5QGzp/view?usp=drive_link
 Run: `python checker.py "C:/path/to/extracted-pack"`
 
 # Ridgeline weather checker
